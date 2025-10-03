@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Spam Detection System</h1>
+            <p>AI-powered spam detection using Bidirectional LSTM</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="card input-section">
+                <h2>Enter Message</h2>
+                <textarea id="messageInput" placeholder="Type or paste your message here..."></textarea>
+                <button class="predict-btn" id="predictBtn" onclick="predictSpam()">
+                    Predict
+                </button>
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+            
+            <div class="card result-section">
+                <h2>Prediction Result</h2>
+                <div class="result-display" id="resultDisplay">
+                    <div class="result-label" id="resultLabel"></div>
+                    <div id="resultMessage" style="color: #64748b; margin-top: 10px;"></div>
+                    <div class="confidence-bar">
+                        <div class="confidence-label">
+                            <span>Confidence Score</span>
+                            <span id="confidenceValue">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="noResult" style="text-align: center; padding: 40px; color: #94a3b8;">
+                    Enter a message and click Predict to see results
+                </div>
+            </div>
+        </div>
+        
+        <div class="history-section">
+            <div class="card">
+                <h2>Prediction History</h2>
+                <div id="historyContainer">
+                    <div class="no-history">No predictions yet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
